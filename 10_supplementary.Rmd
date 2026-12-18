@@ -63,9 +63,9 @@ grid.arrange(exp1_plot, exp2_plot, ncol = 2, nrow = 1)
 
 ## Developmental comparison of parameter fits
 ```{r, include=FALSE, message=FALSE, warning=FALSE}
-joint_scaling_fits = read_csv('data/joint_scaling_fits.csv')
+joint_scaling_fits = read_csv('data/model_results/joint_scaling_fits.csv.gz')
 
-param_info <- read_csv(here("data/param_info.csv"))
+param_info <- read_csv(here("data/model_results/param_info.csv"))
 
 best_params = joint_scaling_fits %>% arrange(rmse) %>% first()
 

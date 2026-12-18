@@ -48,17 +48,17 @@ exp1_adult_d <- read_csv(here("data/adults/adult_exposure_duration.csv"))
 exp2_adult_d <- read_csv(here("data/adults/adult_stimuli_type.csv"))
 
 # exp1 crossvalidation 
-infant_resnet50_EIG_CV <- read_csv(here('data/infants/crossvalidation/resnet50_EIG_CV.csv'))
-infant_resnet50_KL_CV <- read_csv(here('data/infants/crossvalidation/resnet50_KL_CV.csv'))
-infant_resnet50_nolearning_CV <- read_csv(here('data/infants/crossvalidation/resnet50_nolearning_CV.csv'))
-infant_resnet50_nonoise_CV <- read_csv(here('data/infants/crossvalidation/resnet50_nonoise_CV.csv'))
-infant_resnet50_surprisal_short_CV <- read_csv(here('data/infants/crossvalidation/resnet50_surprisal_short_CV.csv'))
+infant_resnet50_EIG_CV <- read_csv(here('data/model_results/crossvalidation/infant_resnet50_EIG_CV.csv'))
+infant_resnet50_KL_CV <- read_csv(here('data/model_results/crossvalidation/infant_resnet50_KL_CV.csv'))
+infant_resnet50_nolearning_CV <- read_csv(here('data/model_results/crossvalidation/infant_resnet50_nolearning_CV.csv'))
+infant_resnet50_nonoise_CV <- read_csv(here('data/model_results/crossvalidation/infant_resnet50_nonoise_CV.csv'))
+infant_resnet50_surprisal_short_CV <- read_csv(here('data/model_results/crossvalidation/infant_resnet50_surprisal_short_CV.csv'))
 
-adult_kfold_resnet50_eig <- readRDS(here("data/adults/kfold_fit/adult_kfold_resnet50_eig.Rds")) %>% mutate(mean_rmse = mean_rmse/1000)
-adult_kfold_resnet50_kl <- readRDS(here("data/adults/kfold_fit/adult_kfold_resnet50_kl.Rds")) %>% mutate(mean_rmse = mean_rmse/1000)
-adult_kfold_resnet50_surprisal <- readRDS(here("data/adults/kfold_fit/adult_kfold_resnet50_surprisal.Rds")) %>% mutate(mean_rmse = mean_rmse/1000)
-adult_kfold_resnet50_nolearning <- readRDS(here("data/adults/kfold_fit/adult_kfold_resnet50_nolearning.Rds")) %>% mutate(mean_rmse = mean_rmse/1000)
-adult_kfold_resnet50_nonoise <- readRDS(here("data/adults/kfold_fit/adult_kfold_resnet50_nonoise.Rds")) %>% mutate(mean_rmse = mean_rmse/1000)
+adult_kfold_resnet50_eig <- read_csv(here("data/model_results/crossvalidation/adult_kfold_resnet50_eig.csv")) %>% mutate(mean_rmse = mean_rmse/1000)
+adult_kfold_resnet50_kl <- read_csv(here("data/model_results/crossvalidation/adult_kfold_resnet50_kl.csv")) %>% mutate(mean_rmse = mean_rmse/1000)
+adult_kfold_resnet50_surprisal <- read_csv(here("data/model_results/crossvalidation/adult_kfold_resnet50_surprisal.csv")) %>% mutate(mean_rmse = mean_rmse/1000)
+adult_kfold_resnet50_nolearning <- read_csv(here("data/model_results/crossvalidation/adult_kfold_resnet50_nolearning.csv")) %>% mutate(mean_rmse = mean_rmse/1000)
+adult_kfold_resnet50_nonoise <- read_csv(here("data/model_results/crossvalidation/adult_kfold_resnet50_nonoise.csv")) %>% mutate(mean_rmse = mean_rmse/1000)
 
 
 # exp1 full data comparison 

@@ -95,8 +95,8 @@ adj_reliability = (2*splithalf_corr) /(1+splithalf_corr)
 
 #Results figure
 data = read_csv(here('data/results_plots/exp1_data_plot.csv')) %>% mutate(tt = tolower(tt))
-sim_infants = read_csv(here('data/results_plots/exp1_infant_sim_plot.csv')) %>% mutate(test_type = tolower(test_type))
-sim_adults = read_csv(here('data/results_plots/exp1_adult_sim_plot.csv')) %>% mutate(trial_type = tolower(trial_type))
+sim_infants = read_csv(here('data/model_results/plots/exp1_infant_sim_plot.csv')) %>% mutate(test_type = tolower(test_type))
+sim_adults = read_csv(here('data/model_results/plots/exp1_adult_sim_plot.csv')) %>% mutate(trial_type = tolower(trial_type))
 
 facet_labels <- tibble(
   type = c("EIG","KL","Surprisal", "No Learning", "No Noise"),
@@ -286,17 +286,15 @@ RANCH predictions qualitatively matched habituation and dishabituation in both i
 ```{r xtable, results='asis', echo=FALSE, message=FALSE}
 
 # table for cross-validated fit statistics (RMSE and R^2), infants and adults
-cv_row <- function(infant_df, adult_df) {
-  c(mean(infant_df$rmse), mean(infant_df$r2), min(infant_df$rmse), max(infant_df$r2),
-    mean(adult_df$mean_rmse), mean(adult_df$mean_rsquared), min(adult_df$mean_rmse), max(adult_df$mean_rsquared))
-}
+# values: data/model_results/table1.csv, written by RANCH_model/export_paper_results.py
+# ("mean" = over grid cells; "best" = the cell of record, scored on its curve averaged over 8 independent runs)
+table1 <- read_csv(here("data/model_results/table1.csv"))
+table1 <- table1[match(c("EIG", "KL", "Surprisal", "No learning", "No noise"), table1$row), ]
 
-CV_table <- rbind(
-  cv_row(infant_resnet50_EIG_CV, adult_kfold_resnet50_eig),
-  cv_row(infant_resnet50_KL_CV, adult_kfold_resnet50_kl),
-  cv_row(infant_resnet50_surprisal_short_CV, adult_kfold_resnet50_surprisal),
-  cv_row(infant_resnet50_nolearning_CV, adult_kfold_resnet50_nolearning),
-  cv_row(infant_resnet50_nonoise_CV, adult_kfold_resnet50_nonoise)) %>% 
+CV_table <- table1 %>% 
+  select(infant_mean_rmse, infant_mean_r2, infant_best_rmse, infant_best_r2,
+         adult_mean_rmse, adult_mean_r2, adult_best_rmse, adult_best_r2) %>% 
+  as.matrix() %>% unname() %>% 
   round(3) %>% 
   as.data.frame()
 

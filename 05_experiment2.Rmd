@@ -24,7 +24,7 @@ model_lookit <- tidy(model_lookit) %>% mutate(across(where(is.numeric) & !c("p.v
 # Infant stats models for combined datasets
 
 # infants model & data
-infant_exp2_model <- read_csv(here("data/infants/generalization/infant_generalization.csv")) %>% group_by(trial_type) %>% summarize(model_lt = mean(mean_sample)) %>% rename(test_type = trial_type)
+infant_exp2_model <- read_csv(here("data/model_results/generalization/infant_generalization.csv")) %>% group_by(trial_type) %>% summarize(model_lt = mean(mean_sample)) %>% rename(test_type = trial_type)
 
 # Combining infant datasets to compute fit stats 
 
@@ -87,7 +87,7 @@ infant_generalization_rsquared <- cor(scaled_data$infant_lt, scaled_data$scaled_
 infant_generalization_rmse <- rmse(scaled_data$infant_lt, scaled_data$scaled_samples)
 
 # adults model & data
-adult_exp2_model <- read_csv(here("data/adults/generalization/adult_generalization.csv")) %>% rename(violation_type = trial_type) 
+adult_exp2_model <- read_csv(here("data/model_results/generalization/adult_generalization.csv")) %>% rename(violation_type = trial_type) 
 
 # summarize adult data
 adult_exp2_data = exp2_adult_d %>% mutate(trial_type = case_when(
@@ -121,9 +121,9 @@ adult_generalization_rmse <- rmse(scaled_data$scaled_samples, scaled_data$mean_l
 ```{r, eval=FALSE, include=FALSE}
 # Figure images in figs/ are pre-rendered (as published); set eval=TRUE to regenerate them.
 
-sim_infants = read_csv(here('data/results_plots/exp2_infant_plot.csv')) %>% mutate(trial_type = factor(trial_type, levels = c("familiar", "pose","identity", "number", "animacy")))
+sim_infants = read_csv(here('data/model_results/plots/exp2_infant_plot.csv')) %>% mutate(trial_type = factor(trial_type, levels = c("familiar", "pose","identity", "number", "animacy")))
 
-sim_adults = read_csv(here('data/results_plots/exp2_adult_plot.csv')) %>% mutate(trial_type = ifelse(trial_type == 'fam', 'familiar', trial_type), trial_type = factor(trial_type, levels = c("familiar", "pose","identity", "number", "animacy")))
+sim_adults = read_csv(here('data/model_results/plots/exp2_adult_plot.csv')) %>% mutate(trial_type = ifelse(trial_type == 'fam', 'familiar', trial_type), trial_type = factor(trial_type, levels = c("familiar", "pose","identity", "number", "animacy")))
 
 adult_res_fig = sim_adults %>%  ggplot(aes(x = trial_number, y = LT/1000, ymin = lb_lt/1000, ymax = ub_lt/1000, color = trial_type)) + 
   geom_pointrange(position = position_dodge(width = .2)) +
