@@ -1,0 +1,617 @@
+{
+ "generated_by": "RANCH_model/export_paper_results.py (script written with Claude Fable 5.2 and Opus 5.6; numbers not yet checked by a person)",
+ "ranch_model_commit": "c11c53a",
+ "ranch_model_dirty": false,
+ "infant_rows_past_horizon": [
+  "Total EIG"
+ ],
+ "past_horizon_note": "infant cells with more than 1% of expected looking past the simulated samples even at 400 samples: their looking times are approximate",
+ "statistic": {
+  "infants": "participant split halves, 400 splits, 15 condition means",
+  "adults": "10-fold over participants, 100 repetitions, 75 condition means (s)"
+ },
+ "baselines": {
+  "infants": {
+   "constant_rmse": 4.362944175608414,
+   "ceiling_rmse": 5.204631598175963,
+   "ceiling_r2": 0.10708979775361119,
+   "linear_rmse": 3.7656377269599535,
+   "linear_r2": 0.38846180700597926
+  },
+  "adults": {
+   "constant_rmse": 0.5146134107546272,
+   "ceiling_rmse": 0.32805202916025444,
+   "ceiling_r2": 0.6731403123606725,
+   "linear_rmse": 0.43453627690401464,
+   "linear_r2": 0.330377442795476
+  }
+ },
+ "exp1": {
+  "infants": {
+   "EIG": {
+    "variable": "mi_concept",
+    "mean_rmse": 4.199245698044037,
+    "mean_r2": 0.17751815563437495,
+    "n_cells": 2496,
+    "past_sim": 4.3202799671071546e-10,
+    "best_rmse": 3.5555537521518756,
+    "best_r2": 0.4665602322140269,
+    "best_r": 0.8629312763898219,
+    "best_r2_batch_sd": 0.0078883380784801,
+    "r2_full": 0.7446503877717672,
+    "ab": [
+     -84.49581473359477,
+     1.969007914406345
+    ],
+    "cell": {
+     "setting": 41,
+     "world_EIGs": 5.179474679e-06,
+     "V_prior": 3,
+     "alpha_prior": 1,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.2,
+     "kind": "selfcons_ext"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 200 simulated samples",
+    "simulated_samples": 200
+   },
+   "KL": {
+    "variable": "kl_concept",
+    "mean_rmse": 4.208352780497,
+    "mean_r2": 0.17481340004823487,
+    "n_cells": 2400,
+    "past_sim": 0.00019508436792652073,
+    "best_rmse": 3.6089348221971314,
+    "best_r2": 0.4473756815769329,
+    "best_r": 0.8435638398857069,
+    "best_r2_batch_sd": 0.015501418321567411,
+    "r2_full": 0.7115999519627187,
+    "ab": [
+     -133.1801198324652,
+     0.8875068775178812
+    ],
+    "cell": {
+     "setting": 2,
+     "world_EIGs": 2.15443469e-07,
+     "V_prior": 1,
+     "alpha_prior": 1,
+     "beta_prior": 0.1,
+     "sd_epsilon": 0.5,
+     "sigma_true": 0.3,
+     "kind": "selfcons_base"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 400 simulated samples",
+    "simulated_samples": 400
+   },
+   "Surprisal": {
+    "variable": "surprisal_b",
+    "mean_rmse": 4.092914704269416,
+    "mean_r2": 0.22196820669726816,
+    "n_cells": 1824,
+    "past_sim": 0.00461769326802644,
+    "best_rmse": 3.6473124115347044,
+    "best_r2": 0.4219240586631395,
+    "best_r": 0.8183115843956896,
+    "best_r2_batch_sd": 0.010445158604693468,
+    "r2_full": 0.6696338491561836,
+    "ab": [
+     -277.96474077900143,
+     3.9548342966419248
+    ],
+    "cell": {
+     "setting": 22,
+     "world_EIGs": 0.05623413252,
+     "V_prior": 1,
+     "alpha_prior": 10,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.3,
+     "kind": "selfcons_ext"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 400 simulated samples",
+    "simulated_samples": 400
+   },
+   "No learning": {
+    "variable": null,
+    "mean_rmse": 4.362944175608414,
+    "mean_r2": NaN,
+    "best_rmse": 4.362944175608414,
+    "best_r2": NaN,
+    "best_r": NaN,
+    "n_cells": 1,
+    "ab": [
+     17.171434960772753,
+     0.0
+    ],
+    "cell": {},
+    "source": "constant"
+   },
+   "No noise": {
+    "variable": "lesion",
+    "mean_rmse": 4.427389584811329,
+    "mean_r2": 0.06295459628983692,
+    "n_cells": 52,
+    "best_rmse": 4.39797552666191,
+    "best_r2": 0.06611789359885126,
+    "best_r": -0.22084837380509714,
+    "best_r2_batch_sd": NaN,
+    "r2_full": 0.04877400421235592,
+    "ab": [
+     17.171434960772753,
+     0.0
+    ],
+    "cell": {
+     "setting": 1.0,
+     "world_EIGs": 1.0,
+     "V_prior": 3.0,
+     "alpha_prior": 1.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": null,
+     "sigma_true": 0.2
+    },
+    "source": "best grid cell (not re-evaluated)",
+    "simulated_samples": null
+   },
+   "Realized gain (published code)": {
+    "variable": "eig_code",
+    "mean_rmse": 4.337394330758771,
+    "mean_r2": 0.13085315509928844,
+    "n_cells": 1824,
+    "past_sim": 1.1102230246251565e-16,
+    "best_rmse": 4.244054456101961,
+    "best_r2": 0.134778936649776,
+    "best_r": 0.4309727102870701,
+    "best_r2_batch_sd": 0.0019804233799656373,
+    "r2_full": 0.18573747701218288,
+    "ab": [
+     12.633308226179706,
+     0.5349936347132446
+    ],
+    "cell": {
+     "setting": 52,
+     "world_EIGs": 0.01,
+     "V_prior": 3,
+     "alpha_prior": 1,
+     "beta_prior": 1.0,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1,
+     "kind": "selfcons_ext"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 200 simulated samples",
+    "simulated_samples": 200
+   },
+   "Total EIG": {
+    "variable": "mi",
+    "mean_rmse": 4.273576589939171,
+    "mean_r2": 0.13774971197758157,
+    "n_cells": 1824,
+    "past_sim": 0.33372340218009366,
+    "best_rmse": 4.348348011662376,
+    "best_r2": 0.12751529659344274,
+    "best_r": 0.38912107842158106,
+    "best_r2_batch_sd": 0.04722530569945634,
+    "r2_full": 0.15141521367197425,
+    "ab": [
+     -3.6952304258667983,
+     0.06553793795424095
+    ],
+    "cell": {
+     "setting": 68,
+     "world_EIGs": 3.593813664e-05,
+     "V_prior": 3,
+     "alpha_prior": 10,
+     "beta_prior": 1.0,
+     "sd_epsilon": 0.1,
+     "sigma_true": 0.1,
+     "kind": "selfcons_ext"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 400 simulated samples",
+    "simulated_samples": 400
+   },
+   "Joint KL": {
+    "variable": "kl",
+    "mean_rmse": 4.302064398092827,
+    "mean_r2": 0.122214375741415,
+    "n_cells": 1824,
+    "past_sim": 0.003756433633032727,
+    "best_rmse": 4.272293815163359,
+    "best_r2": 0.1604188247764097,
+    "best_r": 0.45903953372202205,
+    "best_r2_batch_sd": 0.012645761455950501,
+    "r2_full": 0.21071729351973134,
+    "ab": [
+     -0.5158228063948864,
+     0.13293607284072617
+    ],
+    "cell": {
+     "setting": 17,
+     "world_EIGs": 2.15443469e-05,
+     "V_prior": 1,
+     "alpha_prior": 10,
+     "beta_prior": 0.1,
+     "sd_epsilon": 0.1,
+     "sigma_true": 0.2,
+     "kind": "selfcons_ext"
+    },
+    "source": "cell of record, 8 batches x 32 rollouts per sequence, 400 simulated samples",
+    "simulated_samples": 400
+   }
+  },
+  "adults": {
+   "EIG": {
+    "variable": "mi_concept",
+    "mean_rmse": 0.4611048371680733,
+    "mean_r2": 0.2429508312543861,
+    "n_cells": 352,
+    "best_rmse": 0.3436337699130624,
+    "best_r2": 0.6278553295309259,
+    "best_r": 0.9248107444113766,
+    "best_r2_batch_sd": 0.01606090069736924,
+    "r2_full": 0.8552749129787235,
+    "ab": [
+     -5.151899142584456,
+     0.4251258226385565
+    ],
+    "cell": {
+     "setting": 18,
+     "world_EIGs": 3.1622776601683795e-05,
+     "V_prior": 3.0,
+     "alpha_prior": 1.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   },
+   "KL": {
+    "variable": "kl_concept",
+    "mean_rmse": 0.45764454072675215,
+    "mean_r2": 0.24131262390233332,
+    "n_cells": 416,
+    "best_rmse": 0.37306536991187317,
+    "best_r2": 0.5396580853593513,
+    "best_r": 0.8569103927891962,
+    "best_r2_batch_sd": 0.022441140054915442,
+    "r2_full": 0.7342954212701348,
+    "ab": [
+     -3.42400414072393,
+     0.2532449074393063
+    ],
+    "cell": {
+     "setting": 2,
+     "world_EIGs": 1e-05,
+     "V_prior": 1.0,
+     "alpha_prior": 1.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   },
+   "Surprisal": {
+    "variable": "surprisal_b",
+    "mean_rmse": 0.48905264516434954,
+    "mean_r2": 0.12402526291997461,
+    "n_cells": 352,
+    "best_rmse": 0.34125379087575747,
+    "best_r2": 0.6346196240787787,
+    "best_r": 0.929953512714808,
+    "best_r2_batch_sd": 0.027372663837636167,
+    "r2_full": 0.8648135358106103,
+    "ab": [
+     -5.629649634703763,
+     0.6149065859373135
+    ],
+    "cell": {
+     "setting": 10,
+     "world_EIGs": 0.3981071705534973,
+     "V_prior": 1.0,
+     "alpha_prior": 10.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   },
+   "No learning": {
+    "variable": null,
+    "mean_rmse": 0.5146134107546272,
+    "mean_r2": NaN,
+    "best_rmse": 0.5146134107546272,
+    "best_r2": NaN,
+    "best_r": NaN,
+    "n_cells": 1,
+    "ab": [
+     2.296612855781256,
+     0.0
+    ],
+    "cell": {},
+    "source": "constant"
+   },
+   "No noise": {
+    "variable": "lesion",
+    "mean_rmse": 0.5146134412672256,
+    "mean_r2": 0.0053974548586664195,
+    "n_cells": 11,
+    "best_rmse": 0.5146134107546269,
+    "best_r2": NaN,
+    "best_r": NaN,
+    "best_r2_batch_sd": NaN,
+    "r2_full": NaN,
+    "ab": [
+     2.296612855781256,
+     0.0
+    ],
+    "cell": {
+     "setting": 0.0,
+     "world_EIGs": 0.0001,
+     "V_prior": 3.0,
+     "alpha_prior": 1.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": null,
+     "sigma_true": 0.1
+    },
+    "source": "best grid cell (not re-evaluated)",
+    "simulated_samples": null
+   },
+   "Realized gain (published code)": {
+    "variable": "eig_code",
+    "mean_rmse": 0.4306550498510895,
+    "mean_r2": 0.3585902945624081,
+    "n_cells": 352,
+    "best_rmse": 0.3924598273052598,
+    "best_r2": 0.47703847868310184,
+    "best_r": 0.8049923584422587,
+    "best_r2_batch_sd": 0.00257534630501939,
+    "r2_full": 0.6480126971504298,
+    "ab": [
+     1.594777717013346,
+     0.06316152267255128
+    ],
+    "cell": {
+     "setting": 22,
+     "world_EIGs": 0.0031622776601683,
+     "V_prior": 3.0,
+     "alpha_prior": 1.0,
+     "beta_prior": 1.0,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   },
+   "Total EIG": {
+    "variable": "mi",
+    "mean_rmse": 0.42361078541248937,
+    "mean_r2": 0.36505965801185974,
+    "n_cells": 352,
+    "best_rmse": 0.3919682645773374,
+    "best_r2": 0.4786721925651025,
+    "best_r": 0.8063950956224085,
+    "best_r2_batch_sd": 0.0012721367208076279,
+    "r2_full": 0.6502730502438729,
+    "ab": [
+     1.7003551780139943,
+     0.11960466494804871
+    ],
+    "cell": {
+     "setting": 26,
+     "world_EIGs": 0.0316227766016837,
+     "V_prior": 3.0,
+     "alpha_prior": 10.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": 1.0,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   },
+   "Joint KL": {
+    "variable": "kl",
+    "mean_rmse": 0.42504785720862726,
+    "mean_r2": 0.365520272306233,
+    "n_cells": 352,
+    "best_rmse": 0.392638955891421,
+    "best_r2": 0.4764601968354878,
+    "best_r": 0.8045294023962927,
+    "best_r2_batch_sd": 0.0040561226400682516,
+    "r2_full": 0.6472675593201358,
+    "ab": [
+     1.5561695948715144,
+     0.12596617988455625
+    ],
+    "cell": {
+     "setting": 24,
+     "world_EIGs": 0.01,
+     "V_prior": 3.0,
+     "alpha_prior": 10.0,
+     "beta_prior": 0.1,
+     "sd_epsilon": 0.5,
+     "sigma_true": 0.1
+    },
+    "source": "cell of record, 8 seed families x 4 rollouts of every stimulus pair",
+    "simulated_samples": null
+   }
+  }
+ },
+ "exp2": {
+  "EIG": {
+   "infants": {
+    "r2": 0.4807313162449843,
+    "r": 0.69334790419023,
+    "rmse": 1.541630477118223,
+    "a": -0.6113614158693236,
+    "b": 0.3722322411535978,
+    "order": "animacy > identity > number > pose > background",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.8051632518093969,
+    "r": 0.8973088943108705,
+    "rmse_s": 0.13181634459601535,
+    "a": -1930.3168128346024,
+    "b": 234.11169156490024,
+    "families": 8,
+    "r2_family_sd": 0.023802721029628042
+   }
+  },
+  "KL": {
+   "infants": {
+    "r2": 0.4298603578332928,
+    "r": 0.655637367630379,
+    "rmse": 1.615380518525421,
+    "a": -8.516956387360985,
+    "b": 0.16051390540665214,
+    "order": "animacy > identity > number > background > pose",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.7923416636534988,
+    "r": 0.890135755743751,
+    "rmse_s": 0.13608445329237648,
+    "a": -2186.993293232934,
+    "b": 194.8104596978893,
+    "families": 8,
+    "r2_family_sd": 0.018287420898991193
+   }
+  },
+  "Surprisal": {
+   "infants": {
+    "r2": 0.45592346751123325,
+    "r": 0.6752210508501888,
+    "rmse": 1.5780262328657026,
+    "a": -26.83446087143405,
+    "b": 0.606306447192709,
+    "order": "animacy > identity > number > pose > background",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.6183736864903089,
+    "r": 0.7863673991782142,
+    "rmse_s": 0.18448156907155616,
+    "a": 134.4553065565572,
+    "b": 157.39328779302022,
+    "families": 8,
+    "r2_family_sd": 0.03711390278806093
+   }
+  },
+  "Realized gain (published code)": {
+   "infants": {
+    "r2": 0.4214484972967329,
+    "r": -0.649190647881447,
+    "rmse": 2.139361724696501,
+    "a": 18.865621161236426,
+    "b": 0.0,
+    "order": "background > pose > number > identity > animacy",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.2648749900035281,
+    "r": 0.5146600722841516,
+    "rmse_s": 0.25604389601298355,
+    "a": 1873.1920553325724,
+    "b": 41.92447686856383,
+    "families": 8,
+    "r2_family_sd": 0.012862841191395427
+   }
+  },
+  "Total EIG": {
+   "infants": {
+    "r2": 0.04750769231117278,
+    "r": -0.21796259383475133,
+    "rmse": 2.139361724696501,
+    "a": 18.865621161236426,
+    "b": 0.0,
+    "order": "background > number > animacy > pose > identity",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.33345766233291585,
+    "r": 0.5774579312234925,
+    "rmse_s": 0.24380785739494396,
+    "a": 1884.6386276609705,
+    "b": 87.59132383397488,
+    "families": 8,
+    "r2_family_sd": 0.006984692774295621
+   }
+  },
+  "Joint KL": {
+   "infants": {
+    "r2": 0.020612549263600045,
+    "r": 0.1435707117193477,
+    "rmse": 2.117198068162404,
+    "a": -4.9045794779534475,
+    "b": 0.19873452566636218,
+    "order": "animacy > identity > background > pose > number",
+    "batches": 8
+   },
+   "adults": {
+    "r2": 0.39630787750481933,
+    "r": 0.6295298861093247,
+    "rmse_s": 0.23202863340428168,
+    "a": 1705.9632820874833,
+    "b": 101.2740889009988,
+    "families": 8,
+    "r2_family_sd": 0.006096885593476235
+   }
+  }
+ },
+ "joint_scaling": {
+  "grid": {
+   "everything shared but w": {
+    "joint_rmse": 1.008974397679105,
+    "params_infant_adult": "V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/1 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02"
+   },
+   "sigma_true free": {
+    "joint_rmse": 1.008974397679105,
+    "params_infant_adult": "V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/1 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02"
+   },
+   "sd_eps free": {
+    "joint_rmse": 1.0063332608517248,
+    "params_infant_adult": "V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/0.5 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02"
+   },
+   "sd_eps and sigma_true free": {
+    "joint_rmse": 1.0063332608517248,
+    "params_infant_adult": "V 1/1 | alpha 1/1 | beta 0.1/0.1 | sd 1/0.5 | sigma 0.1/0.1 | w 6.8e-05/3.2e-02"
+   },
+   "prior free, noise shared": {
+    "joint_rmse": 0.9968070072294996,
+    "params_infant_adult": "V 3/1 | alpha 10/1 | beta 0.1/0.1 | sd 0.5/0.5 | sigma 0.1/0.1 | w 2.7e-06/3.2e-04"
+   },
+   "all free": {
+    "joint_rmse": 0.9968070072294996,
+    "params_infant_adult": "V 3/1 | alpha 10/1 | beta 0.1/0.1 | sd 0.5/0.5 | sigma 0.1/0.1 | w 2.7e-06/3.2e-04"
+   }
+  },
+  "precise": {
+   "everything shared but w": {
+    "joint_rmse": 0.9975879729320184,
+    "params_infant_adult": "V 3/3 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   },
+   "sigma_true free": {
+    "joint_rmse": 0.9975879729320184,
+    "params_infant_adult": "V 3/3 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   },
+   "sd_eps free": {
+    "joint_rmse": 0.9975879729320184,
+    "params_infant_adult": "V 3/3 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   },
+   "sd_eps and sigma_true free": {
+    "joint_rmse": 0.9975879729320184,
+    "params_infant_adult": "V 3/3 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   },
+   "prior free, noise shared": {
+    "joint_rmse": 0.9827599368957712,
+    "params_infant_adult": "V 3/1 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   },
+   "all free": {
+    "joint_rmse": 0.9827599368957712,
+    "params_infant_adult": "V 3/1 | alpha 10/10 | beta 0.1/0.1 | sd 1/1 | sigma 0.2/0.2 | w 1.9e-07/3.2e-05"
+   }
+  }
+ }
+}
